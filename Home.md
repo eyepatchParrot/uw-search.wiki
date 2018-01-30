@@ -1,0 +1,20 @@
+Welcome to the uw-search wiki!
+
+Something else that came up 
+
+Graefe
+======
+B-tree nodes are organized by keeping the records unsorted and the indirection vector sorted. This impacts the cost of searching. Consider searching this data structure. [1] One of my observations is that on our test setup, with thousands of keys, in many settings, interpolation search isn't so unbeatable even with the keys come from a uniform distribution. However, for sequential keys, interpolation search should do much better than on a uniform distribution since no additional linear search is needed. [2] Graefe describes code size both in terms of cache and software development. I'm not sure that software development code in a high level language is related to code that goes into cache (asm).
+
+180130 - Plan of Action
+======
+Peter
+1. Search for a better line to fit the data. Naive algorithm is w.c. n^3, b.c. n^2. Current results show both improvements, no change, and getting worse depending on the set-up conditions. The naive search is also prohibitively expensive for large data sets, so I've been reviewing some literature on L1 regressions searching for a cheaper approximation. 
+2. Pre-compute many models to fit the data, and execute in parallel. Current results show a long tail of lines (~50) to cover whole set using greedy algorithm. Investigating allowing for search of neighbors or only covering part of the set.
+3. Recursively interpolate using the same slope, adjusting the intercept each time. Current results show improvements at small array sizes and a large decrease in performance in one size transition, which suggests to me anomalous behavior.
+4. Re-work interpolation into intercept-slope form. Current results suggest worse results for integers, and varying results for floats.
+
+Yannis
+1. Attempt to parameterize a data distribution, and then find the inverse function to perform an interpolation. First, investigate zipf directly, then exponential splines. 
+2. Consider more contexts for searching sorted arrays, and the application of larger keys. Our discussion around larger keys suggested that under certain distribution assumptions, the interpolation arithmetic should not be much worse, but other distribution assumptions make interpolation arithmetically expensive.
+3. Develop analytical model to predict performance of the algorithms.
