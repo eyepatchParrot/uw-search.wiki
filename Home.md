@@ -1,6 +1,4 @@
-Welcome to the uw-search wiki!
-
-Something else that came up 
+Remember that since you decide how the lines are to be chosen, you can choose your cover metric to be single directional, only covers in one direction. Even if the line might cover the opposite direction. Can, of course, choose to reverse if necessary, but that might require additional code. However, by being unidirectional, the linear search doesn't require any logic to modify. Under this metric, we can fix the number of models used, and minimize the distance needed. This can be done with a binary search on the distance and determine feasibility by choosing the models that cover most up to a constant count. 
 
 Graefe
 ======
