@@ -1,5 +1,7 @@
 Iterative Methods of Root Finding
 ==================
+Most promising methods seem to be Ridders, Mullers, Inverse Quadratic interpolation. Derivative methods seem unlikely to work for exponentials. interpolation-binary seems difficult to make work due to segfault + padding issues. Otherwise, have to try using max and min on bounds, which seems expensive in the core loop.
+
 Householder methods use increasingly higher order derivatives as part of the search. Might be able to pre-compute derivative approximation functions to use these methods.
 
 Fake position uses a two-point derivative approximation, but there are also higher-order derivative approximations, consider using more points in the specified ratios.
