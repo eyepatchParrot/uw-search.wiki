@@ -1,3 +1,16 @@
+Iterative Methods of Root Finding
+==================
+Householder methods use increasingly higher order derivatives as part of the search. Might be able to pre-compute derivative approximation functions to use these methods.
+
+Fake position uses a two-point derivative approximation, but there are also higher-order derivative approximations, consider using more points in the specified ratios.
+
+Exponential functions are unique determined by three points such that y = ae^(bx). Because the exponential changes so much at each increment of x, the small variations that make fitting a uniform distribution difficult are insignificant in comparison, so binary search should find a reasonable approximation.
+https://math.stackexchange.com/questions/48275/how-can-i-find-the-equation-of-an-exponential-equation-given-a-set-of-points
+This is similar to Ridders' method I think.
+
+
+Also investigate Van Wijngaarden-Dekker-Brent, which I think may have an unnecessary bisection step, and Pade approximants.
+
 Remember that since you decide how the lines are to be chosen, you can choose your cover metric to be single directional, only covers in one direction. Even if the line might cover the opposite direction. Can, of course, choose to reverse if necessary, but that might require additional code. However, by being unidirectional, the linear search doesn't require any logic to modify. Under this metric, we can fix the number of models used, and minimize the distance needed. This can be done with a binary search on the distance and determine feasibility by choosing the models that cover most up to a constant count. 
 
 Graefe
