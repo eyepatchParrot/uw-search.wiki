@@ -1,3 +1,5 @@
+Willard's 3 cycle does get log log n on most non-uniform distributions, but it's unsuitable because of the 3-cycle and because it relies on sqrt(y_R - y_L) which in our case ~ 2^32 >> R - L
+
 Iterative Methods of Root Finding
 ==================
 Most promising methods seem to be Ridders, Mullers, Inverse Quadratic interpolation. Derivative methods seem unlikely to work for exponentials. interpolation-binary seems difficult to make work due to segfault + padding issues. Otherwise, have to try using max and min on bounds, which seems expensive in the core loop.
