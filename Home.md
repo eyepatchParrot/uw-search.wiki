@@ -1,6 +1,7 @@
 180516
 ===========
-Fixing the processes to particular cores seems to affect the runtime when using a single thread.
+* Fixing the processes to particular cores seems to affect the runtime when using a single thread.
+* The way that threading handles permutations, it doesn't report on the subset_index, so we don't know which permutations were used in other threads.
 
 Willard's 3 cycle does get log log n on most non-uniform distributions, but it's unsuitable because of the 3-cycle and because it relies on sqrt(y_R - y_L) which in our case ~ 2^32 >> R - L
 
